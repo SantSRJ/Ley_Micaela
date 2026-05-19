@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ley Micaela - Clase Educativa Interactiva</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: #6B4BA8;
+            --color-secondary: #E94B7D;
+            --color-accent: #20B2AA;
+            --color-light: #F5F7FA;
+            --color-dark: #2C3E50;
+            --color-text: #333333;
+            --color-border: #E0E0E0;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--color-text);
+            background-color: #FAFAFA;
+            line-height: 1.6;
+        }
+
+        /* HEADER Y NAVEGACIÓN */
+        header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            color: white;
+            padding: 2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s ease;
+            cursor: pointer;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background-color: rgba(255, 255, 255, 0.3);
+            margin-top: 1rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--color-accent);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            color: white;
+            padding: 4rem 2rem;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .cta-button {
+            background-color: var(--color-accent);
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 2px 10px rgba(32, 178, 170, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(32, 178, 170, 0.4);
+        }
+
+        /* MÓDULOS */
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .module-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 5px solid var(--color-primary);
+        }
+
+        .module-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .module-card.active {
+            border-left-color: var(--color-accent);
+            background-color: var(--color-light);
+        }
+
+        .module-number {
+            display: inline-flex;
+            background-color: var(--color-primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .module-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: var(--color-dark);
+        }
+
+        .module-card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* CONTENIDO PRINCIPAL */
+        .module-content {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            display: none;
+        }
+
+        .module-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .module-content h2 {
+            font-size: 2rem;
+            color: var(--color-primary);
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid var(--color-accent);
+            padding-bottom: 1rem;
+        }
+
+        .module-content h3 {
+            font-size: 1.5rem;
+            color: var(--color-dark);
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .module-content p {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .module-content ul {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .module-content li {
+            margin-bottom: 0.8rem;
+            color: #555;
+        }
+
+        /* SECCIONES EXPANDIBLES */
+        .expandable-section {
+            margin: 1.5rem 0;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .expandable-header {
+            background-color: var(--color-light);
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--color-primary);
+            transition: background-color 0.3s ease;
+        }
+
+        .expandable-header:hover {
+            background-color: #E8E0F0;
+        }
+
+        .expandable-icon {
+            font-size: 1.3rem;
+            transition: transform 0.3s ease;
+        }
+
+        .expandable-icon.active {
+            transform: rotate(180deg);
+        }
+
+        .expandable-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            background-color: white;
+            padding: 0 1.5rem;
+        }
+
+        .expandable-content.active {
+            max-height: 1000px;
+            padding: 1.5rem;
+        }
+
+        /* EJEMPLO BOX */
+        .example-box {
+            background-color: #F0F8FF;
+            border-left: 4px solid var(--color-accent);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 6px;
+        }
+
+        .example-box strong {
+            color: var(--color-accent);
+        }
+
+        /* CASO DE ESTUDIO */
+        .case-study {
+            background: linear-gradient(135deg, rgba(107, 75, 168, 0.05) 0%, rgba(32, 178, 170, 0.05) 100%);
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            border-left: 5px solid var(--color-secondary);
+        }
+
+        .case-study h4 {
+            color: var(--color-secondary);
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        /* NAVEGACIÓN ENTRE MÓDULOS */
+        .module-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid var(--color-border);
+        }
+
+        .nav-button {
+            background-color: var(--color-primary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        .nav-button:hover:not(:disabled) {
+            background-color: var(--color-secondary);
+        }
+
+        .nav-button:disabled {
+            background-color: #CCC;
+            cursor: not-allowed;
+        }
+
+        .nav-info {
+            color: #666;
+            font-weight: 500;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--color-dark);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .module-navigation {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-button {
+                width: 100%;
+            }
+
+            .container {
+                padding: 1.5rem 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .module-content h2 {
+                font-size: 1.5rem;
+            }
+
+            .module-content h3 {
+                font-size: 1.2rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <span class="logo-icon">⚖️</span>
+                <span>Ley Micaela</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a onclick="scrollToSection('inicio')">Inicio</a></li>
+                    <li><a onclick="scrollToSection('modulos')">Módulos</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="container">
+        <!-- HERO SECTION -->
+        <section class="hero" id="inicio">
+            <h1>🌟 Ley Micaela</h1>
+            <p>Marco Normativo Nacional e Internacional en Género: Capacitación Obligatoria para la Igualdad en el Sector Público</p>
+            <button class="cta-button" onclick="scrollToSection('modulos')">Comenzar Aprendizaje</button>
+        </section>
+
+        <!-- CARDS DE MÓDULOS -->
+        <section id="modulos">
+            <h2 style="text-align: center; font-size: 2rem; margin-bottom: 2rem; color: var(--color-primary);">📚 Módulos de Aprendizaje</h2>
+            
+            <div class="modules-grid" id="modulesGrid">
+                <!-- Los módulos se generarán con JavaScript -->
+            </div>
+        </section>
+
+        <!-- CONTENIDO DE LOS MÓDULOS -->
+        <div id="modulosContent">
+            <!-- El contenido se generará con JavaScript -->
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Ley Micaela - Capacitación en Género y Diversidad</p>
+        <p>Ministerio de Mujeres, Géneros y Diversidad - República Argentina</p>
+    </footer>
+
+    <script>
+        // DATOS DE MÓDULOS
+        const modulos = [
+            {
+                id: 1,
+                titulo: "Marco Normativo Nacional e Internacional",
+                descripcion: "Conoce la Ley 27.499 y su contexto global en derechos humanos",
+                contenido: `
+                    <h2>📋 Marco Normativo Nacional e Internacional en Género</h2>
+                    
+                    <h3>¿Qué es la Ley Micaela?</h3>
+                    <p>La Ley 27.499, conocida como <strong>Ley Micaela</strong>, fue sancionada en diciembre de 2018 en Argentina. Esta ley establece la formación obligatoria en género y violencia contra las mujeres para todas las personas que se desempeñan en el sector público, en los tres poderes del Estado (Ejecutivo, Legislativo y Judicial).</p>
+                    
+                    <p>La ley lleva el nombre de <strong>Micaela García</strong>, una joven de 21 años asesinada en 2017, cuyo caso visibilizó la importancia de la capacitación en género como herramienta preventiva.</p>
+
+                    <div class="example-box">
+                        <strong>Objetivo Principal:</strong> Promover la transversalización de la perspectiva de género en las políticas públicas y eliminar estereotipos que perpetúan la violencia de género.
+                    </div>
+
+                    <h3>Normas Complementarias en Argentina</h3>
+                    <ul>
+                        <li><strong>Ley 26.485 (2009):</strong> Ley de Protección Integral para Prevenir, Sancionar y Erradicar la Violencia contra las Mujeres. Define tipos de violencia (física, psicológica, sexual, económica, simbólica).</li>
+                        <li><strong>Ley 26.743 (2012):</strong> Ley de Identidad de Género. Reconoce el derecho a la identidad de género y el cambio de registro.</li>
+                        <li><strong>Ley 27.675 (2023):</strong> Régimen de Promoción de Empleo para Personas Travestis y Transexuales (Cupo Laboral Travesti-Trans).</li>
+                    </ul>
+
+                    <h3>Marco Internacional</h3>
+                    <p>Argentina se alinea con tratados y convenciones internacionales que promueven la igualdad de género:</p>
+                    <ul>
+                        <li><strong>Convención Interamericana para Prevenir, Sancionar y Erradicar la Violencia contra la Mujer (Convención de Belém do Pará):</strong> Adoptada en 1994 y ratificada por Argentina.</li>
+                        <li><strong>Convención sobre la Eliminación de Todas las Formas de Discriminación contra la Mujer (CEDAW):</strong> Tratado internacional que Argentina ratificó en 1985.</li>
+                        <li><strong>Observatorio de Género de las Naciones Unidas:</strong> Promueve la igualdad y el empoderamiento de las mujeres a nivel global.</li>
+                    </ul>
+
+                    <div class="expandable-section">
+                        <div class="expandable-header" onclick="toggleExpandable(this)">
+                            <span>📖 Leer más sobre instrumentos internacionales</span>
+                            <span class="expandable-icon">▼</span>
+                        </div>
+                        <div class="expandable-content">
+                            <p><strong>Los Derechos Humanos de las Mujeres son Derechos Humanos:</strong> Esto significa que la igualdad de género es una cuestión de derechos fundamentales, no solo de políticas sociales.</p>
+                            <p>Los tratados internacionales obligan a los Estados a adoptar medidas para:</p>
+                            <ul>
+                                <li>Eliminar la discriminación de género</li>
+                                <li>Proteger a las mujeres de la violencia</li>
+                                <li>Asegurar participación política y económica igualitaria</li>
+                                <li>Reconocer y respetar la diversidad de géneros</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 2,
+                titulo: "Transversalización de la Perspectiva de Género",
+                descripcion: "Estrategia integral para integrar igualdad en todas las políticas públicas",
+                contenido: `
+                    <h2>🌍 Transversalización de la Perspectiva de Género</h2>
+                    
+                    <h3>¿Qué es la Transversalización de Género?</h3>
+                    <p>La <strong>transversalización de la perspectiva de género</strong> es una estrategia integral para integrar la igualdad entre géneros en todas las políticas, programas, presupuestos y niveles de la administración pública. No se trata de crear áreas separadas de "género", sino de que cada dependencia estatal integre esta perspectiva en su trabajo cotidiano.</p>
+
+                    <div class="example-box">
+                        <strong>Definición Oficial:</strong> "Incorporar sistemáticamente la experiencia, el conocimiento y los intereses de las mujeres, hombres, personas trans y otras diversidades en el diseño, implementación, monitoreo y evaluación de políticas y programas."
+                    </div>
+
+                    <h3>Principios Fundamentales</h3>
+                    <ul>
+                        <li><strong>Integralidad:</strong> Abarca todos los niveles y áreas de gestión.</li>
+                        <li><strong>Permanencia:</strong> Es un proceso continuo, no una acción puntual.</li>
+                        <li><strong>Participación:</strong> Incluye a todos los actores, especialmente a mujeres y personas diversas.</li>
+                        <li><strong>Basada en Evidencia:</strong> Utiliza datos desagregados por género.</li>
+                    </ul>
+
+                    <h3>Dimensiones de la Igualdad de Género</h3>
+                    
+                    <div class="expandable-section">
+                        <div class="expandable-header" onclick="toggleExpandable(this)">
+                            <span>👩‍💼 Dimensión Laboral</span>
+                            <span class="expandable-icon">▼</span>
+                        </div>
+                        <div class="expandable-content">
+                            <p>Incluye acceso equitativo a empleos, salarios iguales por igual trabajo, promoción y condiciones laborales seguras.</p>
+                            <ul>
+                                <li>Eliminar brecha salarial de género</li>
+                                <li>Facilitar licencias por maternidad y paternidad equitativas</li>
+                                <li>Prevenir hostigamiento sexual laboral</li>
+                                <li>Garantizar espacios seguros y libres de discriminación</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="expandable-section">
+                        <div class="expandable-header" onclick="toggleExpandable(this)">
+                            <span>⚖️ Dimensión Jurídica y Política</span>
+                            <span class="expandable-icon">▼</span>
+                        </div>
+                        <div class="expandable-content">
+                            <p>Incluye participación equitativa en decisiones políticas, acceso a justicia sin discriminación y protección legal.</p>
+                            <ul>
+                                <li>Paridad en espacios de poder</li>
+                                <li>Justicia sensible al género</li>
+                                <li>Protección de derechos reproductivos y sexuales</li>
+                                <li>Reconocimiento legal de identidades de género</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="expandable-section">
+                        <div class="expandable-header" onclick="toggleExpandable(this)">
+                            <span>🏥 Dimensión Social y Económica</span>
+                            <span class="expandable-icon">▼</span>
+                        </div>
+                        <div class="expandable-content">
+                            <p>Acceso equitativo a educación, salud, vivienda y oportunidades económicas.</p>
+                            <ul>
+                                <li>Educación sexual integral y no sexista</li>
+                                <li>Acceso a servicios de salud sexual y reproductiva</li>
+                                <li>Emprendimientos y créditos para mujeres</li>
+                                <li>Protección social universal</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="expandable-section">
+                        <div class="expandable-header" onclick="toggleExpandable(this)">
+                            <span>❤️ Dimensión Cultural y Simbólica</span>
+                            <span class="expandable-icon">▼</span>
+                        </div>
+                        <div class="expandable-content">
+                            <p>Transformación de estereotipos, imaginarios y representaciones que perpetúan desigualdades.</p>
+                            <ul>
+                                <li>Deconstrucción de estereotipos de género</li>
+                                <li>Lenguaje inclusivo en documentos oficiales</li>
+                                <li>Promoción de referentes femeninos y diversos</li>
+                                <li>Desmantelamiento de narrativas sexistas</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <h3>Herramientas Prácticas de Transversalización</h3>
+                    <ul>
+                        <li><strong>Auditorías de Género:</strong> Análisis del impacto de políticas en mujeres y géneros diversos.</li>
+                        <li><strong>Presupuestos Sensibles al Género:</strong> Análisis de cómo se distribuye el dinero público.</li>
+                        <li><strong>Indicadores Desagregados:</strong> Recolección de datos separados por género.</li>
+                        <li><strong>Capacitación Obligatoria:</strong> Como establece la Ley Micaela.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 3,
+                titulo: "Herramientas Metodológicas y Aplicación Práctica",
+                descripcion: "Estrategias concretas para implementar género en la gestión pública",
+                contenido: `
+                    <h2>🛠️ Herramientas Metodológicas y Aplicación Práctica</h2>
+                    
+                    <h3>Aplicación de la Perspectiva de Género en Instituciones Públicas</h3>
+                    <p>La transversalización de género no es solo teoría; requiere herramientas y metodologías concretas que las instituciones pueden aplicar en su día a día.</p>
+
+                    <h3>1. Análisis de Género de Políticas Públicas</h3>
+                    <p>Esta herramienta ayuda a identificar cómo una política afecta de manera diferente a mujeres, hombres y personas LGBTI+.</p>
+                    
+                    <div class="example-box">
+                        <strong>Ejemplo:</strong> Una política de créditos para emprendedores puede parecer neutral, pero si no incluye perspectiva de género, podría replicar patrones de exclusión. Las mujeres suelen tener menos acceso a información de créditos, requieren garantías mayores y enfrentan discriminación en procesos de evaluación.
+                    </div>
+
+                    <h3>2. Presupuestos Sensibles al Género</h3>
+                    <p>Es un análisis de cómo el presupuesto público impacta en hombres, mujeres y personas de géneros diversos. Permite identificar:</p>
+                    <ul>
+                        <li>Recursos asignados a servicios de cuidado (educación, salud)</li>
+                        <li>Inversión en prevención de violencia de género</li>
+                        <li>Programas específicos para mujeres y población LGBTI+</li>
+                        <li>Equidad en la distribución de recursos</li>
+                    </ul>
+
+                    <h3>3. Lenguaje Inclusivo</h3>
+                    <p>Adoptar un lenguaje que reconozca la diversidad de géneros en toda comunicación institucional:</p>
+                    <ul>
+                        <li>Usar formas neutras o duplicativas ("ciudadanas y ciudadanos", "compañeras y compañeros")</li>
+                        <li>Evitar generalizaciones como "el hombre es..." cuando se habla de la humanidad</li>
+                        <li>Incluir pronombres elegidos para personas trans</li>
+                        <li>Revisar documentos, formularios y comunicados para usar lenguaje inclusivo</li>
+                    </ul>
+
+                    <h3>4. Protocolos de Actuación ante Violencia de Género</h3>
+                    <p>Las instituciones públicas deben tener protocolos claros para actuar ante situaciones de violencia de género en el ámbito laboral:</p>
+                    <ul>
+                        <li>Canales de denuncia seguros y confidenciales</li>
+                        <li>Capacitación de personal en atención a víctimas</li>
+                        <li>Sanciones progresivas para agresores</li>
+                        <li>Medidas de protección y reparación para víctimas</li>
+                    </ul>
+
+                    <h3>5. Datos Desagregados por Género</h3>
+                    <p>Recolectar datos separados por género para visibilizar desigualdades:</p>
+                    
+                    <div class="case-study">
+                        <h4>Caso de Estudio: Datos de Empleo Público</h4>
+                        <p>Si una dependencia no desagrega datos por género, podría creer que tiene igualdad laboral. Pero al desagregar, puede descubrir que:</p>
+                        <ul>
+                            <li>80% de personal de limpieza son mujeres</li>
+                            <li>80% de personal de dirección son hombres</li>
+                            <li>La brecha salarial es del 15%</li>
+                        </ul>
+                        <p>Estos datos revelan segregación ocupacional y desigualdad que debe abordarse.</p>
+                    </div>
+
+                    <h3>6. Capacitación Permanente (Ley Micaela)</h3>
+                    <p>La formación en género debe ser obligatoria, permanente y de calidad:</p>
+                    <ul>
+                        <li>Incluir a todo personal, desde directivos hasta operativo</li>
+                        <li>Adaptarse a roles y responsabilidades específicos</li>
+                        <li>Incluir perspectivas de diversidad sexual y de género</li>
+                        <li>Evaluar cambios en actitudes y prácticas</li>
+                    </ul>
+
+                    <h3>7. Espacios Seguros y Libres de Discriminación</h3>
+                    <p>Crear ambientes institucionales que garanticen:</p>
+                    <ul>
+                        <li>Baños inclusivos para personas trans</li>
+                        <li>Política de tolerancia cero a hostigamiento y acoso</li>
+                        <li>Apoyo a personas con experiencia de violencia</li>
+                        <li>Inclusión de personas con diversas identidades de género</li>
+                    </ul>
+
+                    <div class="expandable-section">
+                        <div class="expandable-header" onclick="toggleExpandable(this)">
+                            <span>📊 Ver matriz de implementación</span>
+                            <span class="expandable-icon">▼</span>
+                        </div>
+                        <div class="expandable-content">
+                            <table style="width: 100%; border-collapse: collapse; margin: 1rem 0;">
+                                <tr style="background-color: var(--color-light);">
+                                    <th style="border: 1px solid var(--color-border); padding: 0.8rem; text-align: left;">Herramienta</th>
+                                    <th style="border: 1px solid var(--color-border); padding: 0.8rem; text-align: left;">Responsable</th>
+                                    <th style="border: 1px solid var(--color-border); padding: 0.8rem; text-align: left;">Frecuencia</th>
+                                </tr>
+                                <tr>
+                                    <td style="border: 1px solid var(--color-border); padding: 0.8rem;">Análisis de políticas</td>
+                                    <td style="border: 1px solid var(--color-border); padding: 0.8rem;">Dirección de Género</td>
+                                    <td style="border: 1px solid var(--color-border); padding: 0.8rem;">Anual</td>
+                                </tr>
+                                <tr>
+                                    <td style="border: 1px solid var(--color-border); padding: 0.8rem;">Capacitación Ley Micaela</td>
+                                    <td style="border: 1px solid var(--color-border); padding: 0.8rem;">RRHH</td>
+                                    <td style="border: 1px solid var(--color-border); padding: 0.8rem;">Obligatoria (anual mínimo)</td>
+                                </tr>
+                                <tr>
+                                    <td style="border: 1px solid var(--color-border); padding: 0.8rem;">Recolección de datos</td>
+                                    <td style="border: 1px solid var(--color-border); padding: 0.8rem;">Todas las áreas</td>
+                                    <td style="border: 1px solid var(--color-border); padding: 0.8rem;">Continua</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 4,
+                titulo: "Avances en Derechos y Cambios Culturales",
+                descripcion: "Matrimonio igualitario, cupo travesti-trans y políticas contra violencias",
+                contenido: `
+                    <h2>⭐ Avances en Derechos y Cambios Culturales</h2>
+                    
+                    <h3>Logros Recientes en Argentina</h3>
+                    <p>En las últimas décadas, Argentina ha avanzado significativamente en materia de derechos de género y diversidad sexual. Estos avances son resultado de luchas sociales, marcos legales y políticas públicas conscientes.</p>
+
+                    <h3>1. Matrimonio Igualitario (Ley 26.618 - 2010)</h3>
+                    <p>Argentina fue el primer país de América Latina en legalizar el matrimonio entre personas del mismo sexo.</p>
+                    
+                    <div class="case-study">
+                        <h4>Impacto del Matrimonio Igualitario</h4>
+                        <ul>
+                            <li><strong>Reconocimiento Legal:</strong> Las parejas del mismo sexo tienen los mismos derechos que parejas heterosexuales (herencia, adopción, seguro social, etc.).</li>
+                            <li><strong>Impacto Social:</strong> Avanzó en la aceptación social de la diversidad sexual.</li>
+                            <li><strong>Adopción:</strong> Permite que parejas del mismo sexo adopten y críen hijos/as.</li>
+                            <li><strong>Seguridad Económica:</strong> Acceso a beneficios de pensión, obra social conjunta.</li>
+                        </ul>
+                    </div>
+
+                    <h3>2. Identidad de Género (Ley 26.743 - 2012)</h3>
+                    <p>Permite a las personas trans cambiar su nombre y sexo en el registro civil sin necesidad de cirugías ni diagnósticos psicológicos.</p>
+                    <ul>
+                        <li>Reconoce el derecho a la identidad de género autopercibida</li>
+                        <li>Permite acceso a tratamientos hormonales a través del sistema de salud</li>
+                        <li>Protege de discriminación en salud, educación y empleo</li>
+                        <li>Establece trato digno según identidad de género elegida</li>
+                    </ul>
+
+                    <div class="example-box">
+                        <strong>Importancia:</strong> Esta ley reconoce que la identidad de género es un derecho humano autodeterminado, no una patología.
+                    </div>
+
+                    <h3>3. Cupo Laboral Travesti-Trans (Ley 27.675 - 2023)</h3>
+                    <p>Establece un mínimo del 1% de puestos de trabajo en el sector público para personas travestis y trans.</p>
+                    
+                    <div class="case-study">
+                        <h4>¿Por qué un cupo laboral específico?</h4>
+                        <p>Datos de organizaciones de derechos humanos muestran que personas travestis y trans enfrentan tasas de desempleo de hasta 90%. El cupo laboral busca:</p>
+                        <ul>
+                            <li>Garantizar acceso a empleo formal y seguro</li>
+                            <li>Reducir vulnerabilidad económica y exclusión social</li>
+                            <li>Promover inclusión en espacios de poder</li>
+                            <li>Visibilizar la existencia y capacidades de personas trans</li>
+                        </ul>
+                    </div>
+
+                    <h3>4. Plan Nacional de Acción Contra las Violencias</h3>
+                    <p>Argentina ha desarrollado políticas públicas integrales para prevenir y sancionar violencias de género:</p>
+                    <ul>
+                        <li><strong>Atención Integral:</strong> Líneas telefónicas 24/7 (144 para mujeres en situación de violencia)</li>
+                        <li><strong>Refugios Seguros:</strong> Espacios protegidos para mujeres en riesgo</li>
+                        <li><strong>Capacitación Policial:</strong> Formación en género para fuerzas de seguridad</li>
+                        <li><strong>Justicia Sensible al Género:</strong> Juzgados especializados en violencia</li>
+                        <li><strong>Educación Sexual Integral:</strong> Prevención desde escuelas</li>
+                    </ul>
+
+                    <div class="expandable-section">
+                        <div class="expandable-header" onclick="toggleExpandable(this)">
+                            <span>📞 Recursos de Apoyo Disponibles</span>
+                            <span class="expandable-icon">▼</span>
+                        </div>
+                        <div class="expandable-content">
+                            <ul>
+                                <li><strong>Línea 144:</strong> Atención integral para mujeres en situación de violencia (24 horas)</li>
+                                <li><strong>Línea 137:</strong> Atención a víctimas de abuso sexual (24 horas)</li>
+                                <li><strong>Línea 102:</strong> Atención a niños, niñas y adolescentes (SENAF)</li>
+                                <li><strong>Chat en línea:</strong> Atención web para consultas confidenciales</li>
+                                <li><strong>Juzgados especializados:</strong> En ciudades grandes (Capital Federal y Bs. Aires)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <h3>5. Educación Sexual Integral (ESI)</h3>
+                    <p>La Ley de Educación Sexual Integral (Ley 26.150) establece que en todas las escuelas debe haber educación sobre:</p>
+                    <ul>
+                        <li>Derechos sexuales y reproductivos</li>
+                        <li>Prevención de violencia de género</li>
+                        <li>Diversidad sexual y de género</li>
+                        <li>Cuidado del cuerpo y consentimiento</li>
+                    </ul>
+
+                    <h3>Desafíos Pendientes</h3>
+                    <p>A pesar de estos avances, existen desafíos:</p>
+                    <ul>
+                        <li>Femicidio: Argentina registra aproximadamente 300 femicidios anuales</li>
+                        <li>Brecha salarial de género: Las mujeres ganan en promedio 20% menos que hombres</li>
+                        <li>Sobrecarga de trabajo doméstico: Las mujeres dedican más horas a tareas de cuidado</li>
+                        <li>Violencia contra personas LGBTI+: Persiste discriminación y violencia</li>
+                        <li>Implementación desigual: Avances varían según provincia</li>
+                    </ul>
+                `
+            },
+            {
+                id: 5,
+                titulo: "Reflexión Personal y Construcción de Culturas Laborales Justas",
+                descripcion: "Transformación cultural para la equidad y diversidad en el trabajo",
+                contenido: `
+                    <h2>💭 Reflexión Personal y Construcción de Culturas Laborales Justas</h2>
+                    
+                    <h3>La Importancia de la Reflexión Personal</h3>
+                    <p>La transversalización de género no solo requiere cambios de políticas; también necesita una transformación profunda de valores, creencias y prácticas individuales. Cada persona que trabaja en el sector público tiene la responsabilidad de reflexionar sobre cómo sus acciones perpetúan o transforman desigualdades.</p>
+
+                    <div class="example-box">
+                        <strong>Reflexión Inicial:</strong> ¿Cuántas veces he asumido que algo "es así" sin cuestionarlo? ¿Reconozco cómo mis prejuicios afectan mis decisiones?
+                    </div>
+
+                    <h3>Preguntas para la Auto-Reflexión</h3>
+                    <p>Como agentes del Estado, es necesario hacerse preguntas incómodas:</p>
+                    
+                    <div class="expandable-section">
+                        <div class="expandable-header" onclick="toggleExpandable(this)">
+                            <span>🤔 Preguntas sobre Desigualdad de Género</span>
+                            <span class="expandable-icon">▼</span>
+                        </div>
+                        <div class="expandable-content">
+                            <ul>
+                                <li>¿He asumido tareas por género (secretarias = mujeres, jefes = hombres)?</li>
+                                <li>¿He cuestiono la belleza o apariencia de mujeres pero no de hombres en el trabajo?</li>
+                                <li>¿He descartado candidatas por "riesgo de maternidad"?</li>
+                                <li>¿He permitido chistes o comentarios sexistas en mi entorno?</li>
+                                <li>¿Cuánto peso tengo yo en las decisiones (en mi género)?</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="expandable-section">
+                        <div class="expandable-header" onclick="toggleExpandable(this)">
+                            <span>🏳️‍🌈 Preguntas sobre Diversidad Sexual y de Género</span>
+                            <span class="expandable-icon">▼</span>
+                        </div>
+                        <div class="expandable-content">
+                            <ul>
+                                <li>¿Conozco personas LGBTI+ en mi entorno y cuál es mi actitud hacia ellas?</li>
+                                <li>¿He cuestionado mis prejuicios sobre orientación sexual e identidad de género?</li>
+                                <li>¿He validado pronombres elegidos por personas trans?</li>
+                                <li>¿He denunciado o permitido discriminación hacia personas LGBTI+?</li>
+                                <li>¿Cómo reproduzco la heteronormatividad en mi lenguaje y prácticas?</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="expandable-section">
+                        <div class="expandable-header" onclick="toggleExpandable(this)">
+                            <span>⚪ Preguntas sobre Privilegio y Poder</span>
+                            <span class="expandable-icon">▼</span>
+                        </div>
+                        <div class="expandable-content">
+                            <ul>
+                                <li>¿Qué privilegios tengo que otros no tienen en mi institución?</li>
+                                <li>¿He cuestionado estructuras de poder que me benefician?</li>
+                                <li>¿Cómo uso mi poder (si lo tengo) para promover igualdad?</li>
+                                <li>¿Reconozco cuando estoy en posición de ventaja?</li>
+                                <li>¿Soy cómplice de desigualdades por mi silencio?</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <h3>Construcción de Culturas Laborales Justas</h3>
+                    <p>Una cultura laboral justa es aquella donde todas las personas son valoradas, respetadas y pueden desarrollar su potencial sin discriminación.</p>
+
+                    <h3>Elementos de una Cultura Laboral Justa</h3>
+                    <ul>
+                        <li><strong>Respeto mutuo:</strong> Independientemente de género, orientación sexual, identidad de género o cualquier otra característica.</li>
+                        <li><strong>Equidad en oportunidades:</strong> Selección, promoción y ascenso basados en mérito, no en género.</li>
+                        <li><strong>Conciliación laboral-personal:</strong> Flexibilidad para todas las personas, no solo para "madres".</li>
+                        <li><strong>Cuidado de la salud mental:</strong> Espacios seguros para expresar dificultades sin temor.</li>
+                        <li><strong>Inclusión activa:</strong> Buscar activamente incluir voces marginalizadas en decisiones.</li>
+                    </ul>
+
+                    <h3>¿Cómo Contribuir desde tu Rol?</h3>
+                    
+                    <div class="case-study">
+                        <h4>Acciones Concretas para Diferentes Roles</h4>
+                        <p><strong>Si eres directivo/a:</strong> Implementar políticas de género, presupuestos inclusivos, sanciones para conductas discriminatorias.</p>
+                        <p><strong>Si eres RH:</strong> Eliminar prejuicios en selección, capacitar en Ley Micaela, investigar denuncias imparcialmente.</p>
+                        <p><strong>Si eres personal operativo:</strong> Denunciar discriminación, apoyar colegas, rechazar chistes sexistas.</p>
+                        <p><strong>Si eres sindicalista:</strong> Demandar políticas de género, defender derechos de trabajadoras/es.</p>
+                    </div>
+
+                    <h3>Indicadores de una Cultura Laboral Justa</h3>
+                    <p>Una institución tiene una cultura laboral justa cuando:</p>
+                    <ul>
+                        <li>La composición de género en dirección es paritaria (50-50)</li>
+                        <li>No hay brecha salarial entre géneros</li>
+                        <li>Existe denuncia de casos de violencia/discriminación (significa que hay confianza)</li>
+                        <li>Las personas LGBTI+ se sienten seguras y visibles</li>
+                        <li>Hay participación equitativa en reuniones de decisión</li>
+                        <li>Las bajas por maternidad/paternidad son similares</li>
+                        <li>Se usan baños inclusivos sin resistencia</li>
+                    </ul>
+
+                    <h3>Compromiso Colectivo</h3>
+                    <p>La construcción de culturas laborales justas no es responsabilidad solo de autoridades, sino de todas las personas. Se trata de:</p>
+                    <ul>
+                        <li><strong>Cuestionar lo "normal":</strong> Si algo se ha hecho siempre así, ¿es porque es justo o porque beneficia a algunos?</li>
+                        <li><strong>Escuchar sin juzgar:</strong> Cuando alguien denuncia discriminación, la pregunta no es "¿estoy seguro que sucedió?", sino "¿qué necesita esta persona?"</li>
+                        <li><strong>Actuar solidariamente:</strong> No basta con no discriminar; hay que defender activamente a quienes sufren discriminación.</li>
+                        <li><strong>Aprender constantemente:</strong> La sociedad evoluciona, los derechos se amplifican; mantenerse actualizado es obligación.</li>
+                    </ul>
+
+                    <div class="expandable-section">
+                        <div class="expandable-header" onclick="toggleExpandable(this)">
+                            <span>📋 Carta de Compromisos Personales</span>
+                            <span class="expandable-icon">▼</span>
+                        </div>
+                        <div class="expandable-content">
+                            <p>Como trabajador/a del sector público, me comprometo a:</p>
+                            <ul>
+                                <li>☑ Reflexionar sobre mis prejuicios y trabajar en desmantelarlos</li>
+                                <li>☑ Usar lenguaje inclusivo en mi comunicación diaria</li>
+                                <li>☑ Apoyar a colegas que sufren discriminación</li>
+                                <li>☑ Denunciar conductas violentas o discriminatorias</li>
+                                <li>☑ Participar en capacitaciones sobre género y diversidad</li>
+                                <li>☑ Cuestionar políticas que reproduzcan desigualdad</li>
+                                <li>☑ Valorar la diversidad como una fortaleza</li>
+                                <li>☑ Contribuir a una cultura laboral justa y segura</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            }
+        ];
+
+        // INICIALIZAR LA PÁGINA
+        function init() {
+            renderModuleCards();
+            renderModuleContent();
+            updateProgress();
+            window.addEventListener('scroll', updateProgress);
+        }
+
+        // RENDERIZAR TARJETAS DE MÓDULOS
+        function renderModuleCards() {
+            const grid = document.getElementById('modulesGrid');
+            grid.innerHTML = modulos.map((mod, index) => `
+                <div class="module-card ${index === 0 ? 'active' : ''}" onclick="selectModule(${mod.id})">
+                    <div class="module-number">${mod.id}</div>
+                    <h3>${mod.titulo}</h3>
+                    <p>${mod.descripcion}</p>
+                </div>
+            `).join('');
+        }
+
+        // RENDERIZAR CONTENIDO DE MÓDULOS
+        function renderModuleContent() {
+            const container = document.getElementById('modulosContent');
+            container.innerHTML = modulos.map((mod, index) => `
+                <div class="module-content ${index === 0 ? 'active' : ''}" id="module-${mod.id}">
+                    ${mod.contenido}
+                    <div class="module-navigation">
+                        <button class="nav-button" ${index === 0 ? 'disabled' : ''} onclick="selectModule(${modulos[index - 1]?.id})">← Anterior</button>
+                        <span class="nav-info">Módulo ${index + 1} de ${modulos.length}</span>
+                        <button class="nav-button" ${index === modulos.length - 1 ? 'disabled' : ''} onclick="selectModule(${modulos[index + 1]?.id})">Siguiente →</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // SELECCIONAR MÓDULO
+        function selectModule(id) {
+            // Actualizar tarjetas
+            document.querySelectorAll('.module-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            
+            // Encontrar y activar la tarjeta correspondiente
+            const activeCard = Array.from(document.querySelectorAll('.module-card')).find(card => 
+                card.textContent.includes(modulos.find(m => m.id === id).titulo)
+            );
+            if (activeCard) activeCard.classList.add('active');
+
+            // Actualizar contenido
+            document.querySelectorAll('.module-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(`module-${id}`).classList.add('active');
+
+            // Scroll al contenido
+            document.getElementById(`module-${id}`).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // TOGGLE EXPANDIBLE
+        function toggleExpandable(header) {
+            const icon = header.querySelector('.expandable-icon');
+            const content = header.nextElementSibling;
+
+            icon.classList.toggle('active');
+            content.classList.toggle('active');
+        }
+
+        // ACTUALIZAR BARRA DE PROGRESO
+        function updateProgress() {
+            const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrolled = window.scrollY;
+            const progress = (scrolled / scrollHeight) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        // SCROLL A SECCIÓN
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            element.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // INICIAR
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
